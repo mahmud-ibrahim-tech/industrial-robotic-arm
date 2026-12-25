@@ -1,4 +1,3 @@
-
 # Industrial Robotic Arm Simulator
 
 Interaktive 3D-Simulation eines Industrieroboters
@@ -96,3 +95,11 @@ und ist nicht für die reale Robotersteuerung geeignet.
 ## Autor
 
 Mahmud Ibrahim
+
+## Portfolio
+
+[Weitere Lernprojekte / More learning projects](https://github.com/mahmud-ibrahim-tech)
+
+## Online-Demo
+
+[Streamlit-Anwendung öffnen](https://mahmud-robotic-arm.streamlit.app) (Verfügbarkeit nicht erneut geprüft.)
