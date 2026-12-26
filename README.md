@@ -102,4 +102,6 @@ Mahmud Ibrahim
 
 ## Online-Demo
 
-[Streamlit-Anwendung öffnen](https://mahmud-robotic-arm.streamlit.app) (Verfügbarkeit nicht erneut geprüft.)
+[Streamlit-Anwendung öffnen](https://mahmud-robotic-arm.streamlit.app) (Kostenloser Dienst; die Anwendung kann bei Inaktivität pausieren.)
+
+Die interaktive 3D-Ansicht benötigt einen WebGL-fähigen Browser. Gelenksteuerung, Koordinaten und Automatiklogik sind auch ohne die 3D-Darstellung prüfbar.
