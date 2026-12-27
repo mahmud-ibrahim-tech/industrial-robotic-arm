@@ -1,6 +1,6 @@
 # Industrial Robotic Arm Simulator
 
-Interaktive 3D-Simulation eines Industrieroboters
+Interaktive 2D- und 3D-Simulation eines Industrieroboters
 mit drei Drehgelenken und automatisierter
 Pick-and-Place-Ablaufsteuerung.
 
@@ -12,7 +12,8 @@ automatisierte Bewegungsabläufe.
 
 ## Funktionen
 
-- Interaktive 3D-Roboterdarstellung
+- Interaktive 3D-Roboterdarstellung (WebGL)
+- 2D-Seitenansicht und Draufsicht ohne WebGL
 - Steuerung von drei Drehgelenken
 - Handbetrieb und Automatikbetrieb
 - Berechnung der TCP-Koordinaten
@@ -24,13 +25,13 @@ automatisierte Bewegungsabläufe.
 - Start- und Stopp-Funktion
 - Zähler abgeschlossener Arbeitszyklen
 - Ereignisprotokoll mit deutscher Zeitzone
-- 12 automatisierte Unit-Tests
+- 20 automatisierte Unit-Tests
 
 ## Technologien
 
 - Python
 - NumPy
-- Plotly 3D
+- Plotly 2D / 3D
 - Streamlit
 - Pandas
 - Objektorientierte Programmierung (OOP)
@@ -46,7 +47,9 @@ automatisierte Bewegungsabläufe.
 |---|---|
 | main.py | Kinematik und Gelenksteuerung |
 | automation.py | Automatisierte Bewegungsabläufe |
-| app.py | Interaktive 3D-Bedienoberfläche |
+| app.py | Interaktive 2D-/3D-Bedienoberfläche |
+| visualization.py | 2D-Projektion und SVG-basierte Plotly-Darstellung |
+| test_visualization.py | Tests für Projektion, Greifer und Werkstück |
 | test_main.py | Mathematische und funktionale Tests |
 | requirements.txt | Python-Abhängigkeiten |
 
@@ -70,7 +73,7 @@ python -m unittest -v
 
 ## Testergebnisse
 
-12 von 12 Unit-Tests erfolgreich bestanden.
+20 automatisierte Tests für Kinematik, Ablaufsteuerung und Darstellung. Die Ergebnisse sind unter [GitHub Actions](https://github.com/mahmud-ibrahim-tech/industrial-robotic-arm/actions) einsehbar.
 
 ## Lernziele
 
@@ -104,4 +107,4 @@ Mahmud Ibrahim
 
 [Streamlit-Anwendung öffnen](https://mahmud-robotic-arm.streamlit.app) (Kostenloser Dienst; die Anwendung kann bei Inaktivität pausieren.)
 
-Die interaktive 3D-Ansicht benötigt einen WebGL-fähigen Browser. Gelenksteuerung, Koordinaten und Automatiklogik sind auch ohne die 3D-Darstellung prüfbar.
+**Version 1.1:** Die 2D-Seitenansicht ist die Standardansicht und funktioniert ohne WebGL. Unter „Darstellung“ können Sie zwischen Seitenansicht, Draufsicht und interaktiver 3D-Ansicht wechseln. Alle drei Ansichten verwenden dieselbe Kinematik und Automatiklogik. Die 3D-Ansicht benötigt einen WebGL-fähigen Browser.

@@ -9,6 +9,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from main import RoboticArm
 from automation import PickAndPlace
+from visualization import draw_robot_2d
 
 st.set_page_config(
     page_title="Industrial Robotic Arm",
@@ -48,8 +49,15 @@ def start_auto():
     st.session_state.last_tick = time.monotonic()
 
 st.title("🤖 Industrial Robotic Arm")
-st.caption("3D-Simulation | Robotik | Vorwärtskinematik")
+st.caption("2D- und 3D-Simulation | Robotik | Vorwärtskinematik")
 
+st.sidebar.header("Darstellung")
+view = st.sidebar.radio(
+    "Roboteransicht",
+    ["2D – Seitenansicht", "2D – Draufsicht", "3D – Interaktiv"],
+    key="robot_view",
+    help="2D funktioniert ohne WebGL. Die Seitenansicht folgt der Basisrotation.",
+)
 st.sidebar.header("Betriebsart")
 
 mode = st.sidebar.radio(
@@ -287,12 +295,18 @@ def dashboard():
 
     with left:
 
-        st.subheader("3D-Roboteransicht")
-
-        st.plotly_chart(
-            draw_robot(robot, automatic),
-            use_container_width=True
-        )
+        st.subheader("Roboteransicht")
+        if view == "3D – Interaktiv":
+            st.caption("3D benötigt WebGL. Bei Darstellungsproblemen links eine 2D-Ansicht wählen.")
+            figure = draw_robot(robot, automatic)
+        else:
+            projection = "side" if view == "2D – Seitenansicht" else "top"
+            figure = draw_robot_2d(robot, projection, auto if automatic else None)
+            if projection == "side":
+                st.caption("Seitenansicht in der Ebene des Roboterarms; die Basisrotation wird in der Draufsicht sichtbar.")
+            else:
+                st.caption("Draufsicht auf die XY-Ebene; Höhen bleiben in der Z-Koordinate sichtbar.")
+        st.plotly_chart(figure, use_container_width=True)
 
     with right:
 
