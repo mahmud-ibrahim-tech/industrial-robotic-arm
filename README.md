@@ -13,7 +13,7 @@ automatisierte Bewegungsabläufe.
 ## Funktionen
 
 - Interaktive 3D-Roboterdarstellung (WebGL)
-- 2D-Seitenansicht und Draufsicht ohne WebGL
+- Isometrische 3D-Projektion, 2D-Seitenansicht und Draufsicht ohne WebGL
 - Steuerung von drei Drehgelenken
 - Handbetrieb und Automatikbetrieb
 - Berechnung der TCP-Koordinaten
@@ -25,7 +25,7 @@ automatisierte Bewegungsabläufe.
 - Start- und Stopp-Funktion
 - Zähler abgeschlossener Arbeitszyklen
 - Ereignisprotokoll mit deutscher Zeitzone
-- 20 automatisierte Unit-Tests
+- 22 automatisierte Unit-Tests
 
 ## Technologien
 
@@ -73,7 +73,7 @@ python -m unittest -v
 
 ## Testergebnisse
 
-20 automatisierte Tests für Kinematik, Ablaufsteuerung und Darstellung. Die Ergebnisse sind unter [GitHub Actions](https://github.com/mahmud-ibrahim-tech/industrial-robotic-arm/actions) einsehbar.
+22 automatisierte Tests für Kinematik, Ablaufsteuerung und Darstellung. Die Ergebnisse sind unter [GitHub Actions](https://github.com/mahmud-ibrahim-tech/industrial-robotic-arm/actions) einsehbar.
 
 ## Lernziele
 
@@ -113,4 +113,4 @@ Explore all five independent learning simulations and interactive challenges in 
 
 [Streamlit-Anwendung öffnen](https://mahmud-robotic-arm.streamlit.app) (Kostenloser Dienst; die Anwendung kann bei Inaktivität pausieren.)
 
-**Version 1.1:** Die 2D-Seitenansicht ist die Standardansicht und funktioniert ohne WebGL. Unter „Darstellung“ können Sie zwischen Seitenansicht, Draufsicht und interaktiver 3D-Ansicht wechseln. Alle drei Ansichten verwenden dieselbe Kinematik und Automatiklogik. Die 3D-Ansicht benötigt einen WebGL-fähigen Browser.
+**Version 1.2:** Die WebGL-freie isometrische Projektion ist die Standardansicht. Sie zeigt die dreidimensionale Geometrie in einer festen Perspektive per SVG-Plotly, mit Zoom, Hover und Gelenksteuerung. Seiten- und Draufsicht bleiben verfügbar. Die interaktive 3D-Kamera ist optional und benötigt WebGL. Alle vier Ansichten verwenden dieselbe Kinematik und Automatiklogik.

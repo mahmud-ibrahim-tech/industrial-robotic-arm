@@ -3,13 +3,15 @@ import math
 
 
 def project_point(point, base_angle, view):
-    """Project XYZ onto the arm's vertical plane or the XY plane."""
+    """Project XYZ onto the side, top or isometric plane."""
     x, y, z = point
     if view == "side":
         angle = math.radians(base_angle)
         return x * math.cos(angle) + y * math.sin(angle), z
     if view == "top":
         return x, y
+    if view == "iso":
+        return (x - y) / math.sqrt(2), (2*z - x - y) / math.sqrt(6)
     raise ValueError(f"Unknown projection: {view}")
 
 
@@ -35,7 +37,7 @@ def draw_robot_2d(robot, view, automation=None):
         mode="markers+text", name="Gelenke",
         marker=dict(size=[14, 14, 14, 17], color=["#64748b", "#64748b", "#64748b", "#22c55e"],
                     line=dict(color="#334155", width=2)),
-        text=["Basis", "Schulter", "Ellenbogen", "TCP"] if view == "side"
+        text=["Basis", "Schulter", "Ellenbogen", "TCP"] if view != "top"
              else ["", "Basis / Schulter", "Ellenbogen", "TCP"],
         textposition="top center", customdata=positions,
         hovertemplate="%{text}<br>X: %{customdata[0]:.1f} cm<br>Y: %{customdata[1]:.1f} cm<br>Z: %{customdata[2]:.1f} cm<extra></extra>",
@@ -71,13 +73,14 @@ def draw_robot_2d(robot, view, automation=None):
             ))
 
     side_view = view == "side"
+    iso_view = view == "iso"
     fig.update_layout(
         height=520, margin=dict(l=20, r=20, t=35, b=35),
         uirevision=view, showlegend=automation is not None,
         legend=dict(orientation="h", y=1.05, x=0),
-        xaxis=dict(title="Radialposition (cm)" if side_view else "X (cm)", range=[-205, 205], zeroline=True),
-        yaxis=dict(title="Z (cm)" if side_view else "Y (cm)",
-                   range=[-155, 240] if side_view else [-205, 205],
+        xaxis=dict(title="Radialposition (cm)" if side_view else "Projektionsachse U (cm)" if iso_view else "X (cm)", range=[-225, 225] if iso_view else [-205, 205], zeroline=True),
+        yaxis=dict(title="Z (cm)" if side_view else "Projektionsachse V (cm)" if iso_view else "Y (cm)",
+                   range=[-155, 240] if side_view else [-225, 260] if iso_view else [-205, 205],
                    scaleanchor="x", scaleratio=1, zeroline=True),
     )
     if side_view:

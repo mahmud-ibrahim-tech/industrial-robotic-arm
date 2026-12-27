@@ -24,6 +24,20 @@ class TestProjection(unittest.TestCase):
     def test_top_preserves_xy(self):
         self.assertEqual(project_point((12, -4, 9), 90, "top"), (12, -4))
 
+    def test_isometric_basis_has_equal_scale(self):
+        origin = project_point((0, 0, 0), 0, "iso")
+        for p in [(1, 0, 0), (0, 1, 0), (0, 0, 1)]:
+            self.assertAlmostEqual(math.dist(origin, project_point(p, 0, "iso")), math.sqrt(2/3))
+
+    def test_isometric_base_rotation_changes_projection(self):
+        robot = RoboticArm()
+        robot.set_angles(0, 45, -45)
+        a = project_point(robot.end_effector, 0, "iso")
+        robot.set_angles(90, 45, -45)
+        b = project_point(robot.end_effector, 90, "iso")
+        self.assertAlmostEqual(a[0], -b[0])
+        self.assertAlmostEqual(a[1], b[1])
+
     def test_invalid_view(self):
         with self.assertRaises(ValueError):
             project_point((1, 2, 3), 0, "unknown")
@@ -31,7 +45,7 @@ class TestProjection(unittest.TestCase):
     def test_svg_traces_match_robot(self):
         robot = RoboticArm()
         robot.set_angles(90, 45, -45)
-        for view in ("side", "top"):
+        for view in ("side", "top", "iso"):
             fig = draw_robot_2d(robot, view)
             self.assertTrue(all(trace.type == "scatter" for trace in fig.data))
             end = project_point(robot.end_effector, robot.base_angle, view)

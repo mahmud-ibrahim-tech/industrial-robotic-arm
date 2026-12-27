@@ -64,9 +64,9 @@ st.caption("2D- und 3D-Simulation | Robotik | Vorwärtskinematik")
 st.sidebar.header("Darstellung")
 view = st.sidebar.radio(
     "Roboteransicht",
-    ["2D – Seitenansicht", "2D – Draufsicht", "3D – Interaktiv"],
+    ["3D – Isometrisch (WebGL-frei)", "2D – Seitenansicht", "2D – Draufsicht", "3D – Interaktiv"],
     key="robot_view",
-    help="2D funktioniert ohne WebGL. Die Seitenansicht folgt der Basisrotation.",
+    help="Die isometrische Standardansicht und 2D-Ansichten funktionieren ohne WebGL. Die interaktive 3D-Ansicht ist optional.",
 )
 st.sidebar.header("Betriebsart")
 
@@ -307,15 +307,17 @@ def dashboard():
 
         st.subheader("Roboteransicht")
         if view == "3D – Interaktiv":
-            st.caption("3D benötigt WebGL. Bei Darstellungsproblemen links eine 2D-Ansicht wählen.")
+            st.caption("3D benötigt WebGL. Bei Darstellungsproblemen links die isometrische WebGL-freie Ansicht wählen.")
             figure = draw_robot(robot, automatic)
         else:
-            projection = "side" if view == "2D – Seitenansicht" else "top"
+            projection = {"2D – Seitenansicht": "side", "2D – Draufsicht": "top", "3D – Isometrisch (WebGL-frei)": "iso"}[view]
             figure = draw_robot_2d(robot, projection, auto if automatic else None)
             if projection == "side":
                 st.caption("Seitenansicht in der Ebene des Roboterarms; die Basisrotation wird in der Draufsicht sichtbar.")
-            else:
+            elif projection == "top":
                 st.caption("Draufsicht auf die XY-Ebene; Höhen bleiben in der Z-Koordinate sichtbar.")
+            else:
+                st.caption("Isometrische Projektion derselben 3D-Geometrie. Zoom und Gelenksteuerung funktionieren ohne WebGL; keine freie Kamerarotation.")
         st.plotly_chart(figure, use_container_width=True)
 
     with right:
