@@ -1,4 +1,35 @@
+<p align="center"><img src="https://raw.githubusercontent.com/mahmud-ibrahim-tech/mahmud-ibrahim-tech/main/docs/logo.webp" alt="MI LAB" width="72"></p>
+
 # Industrial Robotic Arm Simulator
+
+**Wie verändern sich Position und Bewegung eines Roboters, wenn sich seine Gelenkwinkel ändern?**
+
+Eine interaktive Lernsimulation für Kinematik, Gelenksteuerung und einen vereinfachten Pick-and-Place-Ablauf.
+
+[**Interaktive Demo öffnen**](https://mahmud-robotic-arm.streamlit.app/) · [Tests & GitHub Actions](https://github.com/mahmud-ibrahim-tech/industrial-robotic-arm/actions) · [MI LAB Portfolio](https://mahmud-ibrahim-tech.github.io/mahmud-ibrahim-tech/)
+
+## So funktioniert das Modell
+
+```mermaid
+flowchart LR
+  A["Hand- oder Automatikbetrieb"] --> B["Gelenksteuerung"]
+  B --> C["Vorwärtskinematik"]
+  C --> D["TCP-Koordinaten"]
+  D --> E["2D / 3D Visualisierung"]
+  B --> F["Greifer und Zyklusstatus"]
+```
+
+*Vereinfachtes Funktionsmodell, keine industrielle Schaltungs- oder Sicherheitsdokumentation.*
+
+## Selbst ausprobieren
+
+Einen Gelenkwinkel verändern und die TCP-Position beobachten. Danach den automatischen Pick-and-Place-Modus starten und den Ablauf mit der manuellen Bewegung vergleichen.
+
+**Fragen zum Weiterlernen:** Warum ändern sich mehrere Koordinaten, wenn ein Gelenk gedreht wird? Welche reale Mechanik fehlt im vereinfachten Modell?
+
+---
+
+## Technische Dokumentation
 
 Interaktive 2D- und 3D-Simulation eines Industrieroboters
 mit drei Drehgelenken und automatisierter
