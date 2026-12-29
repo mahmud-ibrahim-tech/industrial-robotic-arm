@@ -8,6 +8,14 @@ Eine interaktive Lernsimulation für Kinematik, Gelenksteuerung und einen verein
 
 [**Interaktive Demo öffnen**](https://mahmud-robotic-arm.streamlit.app/) · [Tests & GitHub Actions](https://github.com/mahmud-ibrahim-tech/industrial-robotic-arm/actions) · [MI LAB Portfolio](https://mahmud-ibrahim-tech.github.io/mahmud-ibrahim-tech/)
 
+## Einblick in die Live-Demo
+
+![Screenshot der tatsächlichen Lernsimulation](docs/preview.webp)
+
+*Aufnahme der laufenden Lernanwendung im Dezember 2026, vor Aktualisierung des Logos. Alle Werte sind simuliert.*
+
+[![Automatisierte Tests](https://github.com/mahmud-ibrahim-tech/industrial-robotic-arm/actions/workflows/portfolio-tests.yml/badge.svg)](https://github.com/mahmud-ibrahim-tech/industrial-robotic-arm/actions/workflows/portfolio-tests.yml)
+
 ## So funktioniert das Modell
 
 ```mermaid
