@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/mahmud-ibrahim-tech/mahmud-ibrahim-tech/main/docs/logo.webp" alt="MI LAB" width="72"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/mahmud-ibrahim-tech/mahmud-ibrahim-tech/main/docs/logo.webp" alt="Mahmud Ibrahim" width="72"></p>
 
 # Industrial Robotic Arm Simulator
 
@@ -6,7 +6,7 @@
 
 Eine interaktive Lernsimulation für Kinematik, Gelenksteuerung und einen vereinfachten Pick-and-Place-Ablauf.
 
-[**Interaktive Demo öffnen**](https://mahmud-robotic-arm.streamlit.app/) · [Tests & GitHub Actions](https://github.com/mahmud-ibrahim-tech/industrial-robotic-arm/actions) · [MI LAB Portfolio](https://mahmud-ibrahim-tech.github.io/mahmud-ibrahim-tech/)
+[**Interaktive Demo öffnen**](https://mahmud-robotic-arm.streamlit.app/) · [Tests & GitHub Actions](https://github.com/mahmud-ibrahim-tech/industrial-robotic-arm/actions) · [Technikportfolio](https://mahmud-ibrahim-tech.github.io/mahmud-ibrahim-tech/)
 
 ## Einblick in die Live-Demo
 
@@ -138,9 +138,9 @@ und ist nicht für die reale Robotersteuerung geeignet.
 
 Mahmud Ibrahim
 
-## MI LAB — Engineering Portfolio
+## Mahmud Ibrahim — Engineering Portfolio
 
-[Interactive MI LAB portfolio](https://mahmud-ibrahim-tech.github.io/mahmud-ibrahim-tech/) · [LinkedIn](https://www.linkedin.com/in/mahmud-ibrahim-tech/)
+[Interactive Mahmud Ibrahim portfolio](https://mahmud-ibrahim-tech.github.io/mahmud-ibrahim-tech/) · [LinkedIn](https://www.linkedin.com/in/mahmud-ibrahim-tech/)
 
 Explore all five independent learning simulations and interactive challenges in one place.
 
@@ -153,3 +153,8 @@ Explore all five independent learning simulations and interactive challenges in 
 [Streamlit-Anwendung öffnen](https://mahmud-robotic-arm.streamlit.app) (Kostenloser Dienst; die Anwendung kann bei Inaktivität pausieren.)
 
 **Version 1.2:** Die WebGL-freie isometrische Projektion ist die Standardansicht. Sie zeigt die dreidimensionale Geometrie in einer festen Perspektive per SVG-Plotly, mit Zoom, Hover und Gelenksteuerung. Seiten- und Draufsicht bleiben verfügbar. Die interaktive 3D-Kamera ist optional und benötigt WebGL. Alle vier Ansichten verwenden dieselbe Kinematik und Automatiklogik.
+
+
+## Herkunft, Rechte und Datenschutz
+
+[Quellen- und Rechtehinweise](SOURCE_PROVENANCE.md) · [Drittanbieter-Lizenzen](THIRD_PARTY_NOTICES.md) · [Nutzungs- und Datenschutzhinweise](https://mahmud-ibrahim-tech.github.io/mahmud-ibrahim-tech/privacy.html). Lernprojekt mit KI-Unterstützung; keine industrielle Zertifizierung oder geschäftliche Zugehörigkeit.
